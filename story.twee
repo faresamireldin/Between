@@ -109,6 +109,10 @@ Jules
             <img src="assets/icons/settings_icon.png" alt="Settings">
             <span>Settings</span>
         </div>
+        <div class="app-icon" data-passage="Profile_Nadia">
+            <img src="assets/avatars/nadia.png" alt="Profile">
+            <span>Profile</span>
+        </div>
     </div>
 </div>
 

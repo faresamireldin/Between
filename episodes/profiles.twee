@@ -1,0 +1,181 @@
+:: Profile_Nadia [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Home"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/nadia.png" alt="Nadia's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_blue.png" alt="Blue Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Nadia Carter</h1>
+        <p class="profile-bio">"Feeling stuck in between worlds…"</p>
+        <button id="edit-profile-btn">Edit Profile</button>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>28</span></li>
+                <li><strong>Occupation:</strong> <span>Marketing Consultant</span></li>
+                <li><strong>Status:</strong> <span>Married ❤️</span></li>
+                <li><strong>Location:</strong> <span>Suburbs</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/nadia/default1.jpg" class="gallery-thumbnail">
+                <img src="assets/gallery/nadia/default2.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
+
+:: Profile_Claire [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Messenger"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/claire.png" alt="Claire's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_blue.png" alt="Blue Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Claire Mitchell</h1>
+        <p class="profile-bio">"Besties for life… but I notice more than I say."</p>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>28</span></li>
+                <li><strong>Occupation:</strong> <span>Teacher</span></li>
+                <li><strong>Status:</strong> <span>Single</span></li>
+                <li><strong>Location:</strong> <span>City Center</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/claire/placeholder.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
+
+:: Profile_Olivia [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Messenger"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/olivia.png" alt="Olivia's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_blue.png" alt="Blue Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Olivia Carter</h1>
+        <p class="profile-bio">"Some people need watching."</p>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>29</span></li>
+                <li><strong>Occupation:</strong> <span>HR Manager</span></li>
+                <li><strong>Status:</strong> <span>Single</span></li>
+                <li><strong>Location:</strong> <span>Suburbs</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/olivia/placeholder.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
+
+:: Profile_Liam [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Messenger"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/liam.png" alt="Liam's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_orange.png" alt="Orange Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Liam Brooks</h1>
+        <p class="profile-bio">"Work hard, flirt harder."</p>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>30</span></li>
+                <li><strong>Occupation:</strong> <span>IT Support</span></li>
+                <li><strong>Status:</strong> <span>Single</span></li>
+                <li><strong>Location:</strong> <span>Office Downtown</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/liam/placeholder.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
+
+:: Profile_Ethan [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Messenger"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/ethan.png" alt="Ethan's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_blue.png" alt="Blue Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Ethan Carter</h1>
+        <p class="profile-bio">"Building dreams, one home at a time."</p>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>30</span></li>
+                <li><strong>Occupation:</strong> <span>Architect</span></li>
+                <li><strong>Status:</strong> <span>Married to Nadia ❤️</span></li>
+                <li><strong>Location:</strong> <span>Suburbs</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/ethan/placeholder.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
+
+:: Profile_Daniel [profile-screen]
+<div class="profile-container">
+    <header class="profile-header">
+        <a data-passage="Makelove"><img src="assets/icons/back_arrow.png" class="profile-back-arrow"></a>
+        <div class="profile-avatar-wrapper">
+            <img src="assets/avatars/daniel.png" alt="Daniel's Avatar" class="profile-avatar">
+            <img src="assets/badges/badge_orange.png" alt="Orange Badge" class="verification-badge">
+        </div>
+        <h1 class="profile-name">Daniel Hayes</h1>
+        <p class="profile-bio">"What’s life without risk?"</p>
+    </header>
+    <main class="profile-content">
+        <section class="info-card">
+            <h3>About</h3>
+            <ul>
+                <li><strong>Age:</strong> <span>25</span></li>
+                <li><strong>Occupation:</strong> <span>Freelance Photographer</span></li>
+                <li><strong>Status:</strong> <span>Single</span></li>
+                <li><strong>Location:</strong> <span>Downtown</span></li>
+            </ul>
+        </section>
+        <section class="gallery-section">
+            <h3>Gallery</h3>
+            <div class="gallery-grid">
+                <img src="assets/gallery/daniel/placeholder.jpg" class="gallery-thumbnail">
+            </div>
+        </section>
+    </main>
+</div>
