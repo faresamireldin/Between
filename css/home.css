@@ -1,0 +1,172 @@
+/*
+ * Styles for the Home Screen (Phone UI)
+ * File: css/home.css
+ */
+
+body[data-tags~="home-screen"] {
+    background-color: #000;
+    background-image: url('../assets/backgrounds/bg_home.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.phone-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    /* The design mentions a wallpaper blur, which can be achieved with a backdrop filter on a pseudo-element */
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.time {
+    font-weight: 600;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Using pseudo-elements for icons to avoid extra HTTP requests for simple shapes */
+.wifi-icon, .battery-icon {
+    filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
+}
+
+.wifi-icon {
+    width: 18px; height: 13px;
+    border: 2px solid white;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom: 0;
+    box-sizing: border-box;
+    position: relative;
+    transform: rotate(-45deg);
+}
+.wifi-icon::before {
+    content: '';
+    position: absolute;
+    width: 9px; height: 7px;
+    border: 2px solid white;
+    border-top-left-radius: 50%;
+    border-top-right-radius: 50%;
+    border-bottom: 0;
+    top: 4px; left: 2.5px;
+}
+.wifi-icon::after {
+    content: '';
+    width: 3px; height: 3px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -1px; left: 5.5px;
+}
+
+.battery-icon {
+    width: 24px;
+    height: 11px;
+    border: 1.5px solid white;
+    border-radius: 4px;
+    position: relative;
+    background: linear-gradient(to right, white 80%, transparent 80%);
+}
+.battery-icon::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 5px;
+    background: white;
+    top: 1.5px;
+    right: -5px;
+    border-radius: 0 2px 2px 0;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 25px;
+    padding: 80px 30px 30px 30px; /* Padding top to clear status bar */
+    flex-grow: 1;
+}
+
+.app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+}
+
+.app-icon:active {
+    transform: scale(0.9);
+    transition-duration: 0.1s;
+}
+
+.app-icon img {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    margin-bottom: 8px;
+    /* A subtle shine effect */
+    position: relative;
+    overflow: hidden;
+}
+.app-icon img::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(-45deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+    transform: rotate(30deg);
+}
+
+.app-icon span {
+    font-size: 0.8em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.notification-dot {
+    position: absolute;
+    top: -5px;
+    right: 0px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ff3b30;
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.notification-dot.blue {
+    background-color: #007aff;
+}

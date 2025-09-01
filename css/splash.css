@@ -1,0 +1,84 @@
+/*
+ * Styles for the Splash Screen
+ * File: css/splash.css
+ */
+
+/* The body tag gets a `data-tags` attribute from SugarCube.
+   We use this to apply screen-specific styles. */
+body[data-tags~="splash-screen"] {
+    background-color: #000;
+    background-image: url('../assets/backgrounds/bg_splash.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: fadeInBg 3s ease-in;
+    overflow: hidden;
+}
+
+#splash-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    text-align: center;
+    color: white;
+    /* Add a subtle dark overlay to ensure text is readable */
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#splash-logo {
+    width: 200px;
+    max-width: 50%;
+    animation: fadeInScaleUp 2.5s ease-out;
+}
+
+#splash-title {
+    font-family: 'Serif', Georgia, 'Times New Roman', Times;
+    font-size: 1.5em;
+    margin-top: 1rem;
+    animation: fadeIn 3s ease-out;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+#splash-heart {
+    width: 50px;
+    margin-top: 1.5rem;
+    /* Combine two animations: a heartbeat pulse and a fade-in */
+    animation: heartbeat 1.5s infinite ease-in-out, fadeIn 3s ease-out;
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInBg {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInScaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+    }
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 15px rgba(255, 0, 0, 1));
+    }
+}

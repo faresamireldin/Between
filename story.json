@@ -1,0 +1,115 @@
+{
+  "name": "Between: Fractured Promises",
+  "ifid": "F5E5B4A3-D9A1-4C7F-8CFC-6E45E7A81675",
+  "startPassage": "Splash",
+  "passages": [
+    {
+      "name": "StoryInit",
+      "tags": [],
+      "content": "/* --- Variable Setup --- */\n/* These objects will hold the scores for each character. */\n<<set $trust to {}>>\n<<set $romance to {}>>\n<<set $suspicion to {}>>\n\n/* These flags track major plot points and player actions. */\n<<set $flags to {}>>\n\n/* --- Initial Character Stats --- */\n/* Ethan (Husband) starts with moderate trust and romance, low suspicion. */\n<<set $trust.ethan to 50>>\n<<set $romance.ethan to 40>>\n<<set $suspicion.ethan to 10>>\n\n/* Claire (Best Friend) starts with high trust. */\n<<set $trust.claire to 60>>\n\n/* Daniel (Affair) starts at zero. */\n<<set $romance.daniel to 0>>\n\n/* Olivia (Sister-in-law) starts with high suspicion. */\n<<set $suspicion.olivia to 30>>\n\n/* --- Initial Game Flags --- */\n<<set $flags.installedMakelove to false>>\n<<set $flags.metDaniel to false>>\n<<set $flags.toldClaire to \"nothing\">> /* Tracks what Nadia has told Claire */"
+    },
+    {
+      "name": "StoryInterface",
+      "tags": [],
+      "content": "/* This passage is used to customize the game's UI. */\n/* We hide the default SugarCube UI elements to make room for our custom interface. */\n<<script>>\n  /* Using jQuery, which is loaded by index.html */\n  $('#ui-bar').hide();\n  $('#story-caption').hide();\n<</script>>"
+    },
+    {
+      "name": "Splash",
+      "tags": [
+        "splash-screen"
+      ],
+      "content": "<div id=\"splash-container\">\n  <img src=\"assets/logo/logo.png\" id=\"splash-logo\">\n  <div id=\"splash-title\">Between: Fractured Promises</div>\n  <img src=\"assets/logo/heart_icon.png\" id=\"splash-heart\">\n</div>\n/* Automatically transition to the Welcome screen after 3 seconds */\n<<timed 3s>>\n  <<goto \"Welcome\">>\n<</timed>>\n\n\n/* --- Main Screen Placeholders --- */\n/* These passages will be filled with content in later steps. */\n/* They are defined here to establish the core structure. */"
+    },
+    {
+      "name": "Welcome",
+      "tags": [
+        "welcome-screen"
+      ],
+      "content": "<<audio \"theme_intro.mp3\" loop play>>\n<div class=\"welcome-container\">\n    <div class=\"welcome-card\">\n        <h1 class=\"welcome-title\">Between: Fractured Promises</h1>\n        <p class=\"welcome-tagline\">Love is fragile. Promises are broken. Choices leave scars.</p>\n        <div class=\"welcome-buttons\">\n            <span class=\"btn-primary\"><<link \"Start Game\" \"Home\">><</link>></span>\n            <span class=\"btn-secondary\"><<link \"Load Game\" \"Load\">><</link>></span>\n            <span class=\"btn-link\"><<link \"Settings\" \"Settings\">><</link>></span>\n        </div>\n    </div>\n</div>"
+    },
+    {
+      "name": "Load",
+      "tags": [
+        "system-screen"
+      ],
+      "content": "<div class=\"system-container\">\n    <h2>Load Game</h2>\n    <p>This feature is not yet implemented.</p>\n    <div class=\"system-buttons\">\n        <span class=\"btn-secondary\"><<link \"Back\" \"Welcome\">><</link>></span>\n    </div>\n</div>"
+    },
+    {
+      "name": "Home",
+      "tags": [
+        "home-screen"
+      ],
+      "content": "<div class=\"phone-screen\">\n    <div class=\"status-bar\">\n        <span class=\"time\">9:41 AM</span>\n        <div class=\"status-icons\">\n            <!-- These are styled via CSS to look like phone icons -->\n            <div class=\"wifi-icon-container\" style=\"transform: rotate(45deg);\"><span class=\"wifi-icon\"></span></div>\n            <span class=\"battery-icon\"></span>\n        </div>\n    </div>\n    <div class=\"app-grid\">\n        <div class=\"app-icon\" data-passage=\"Ep1_Scene1_Start\">\n            <img src=\"assets/icons/app_messenger.png\" alt=\"Messenger\">\n            <span>Messenger</span>\n            <span class=\"notification-dot blue\">3</span>\n        </div>\n        <div class=\"app-icon\" data-passage=\"Makelove\">\n            <img src=\"assets/icons/app_makelove.png\" alt=\"Makelove\">\n            <span>Makelove</span>\n            <!-- A notification dot could be added here if $flags.installedMakelove is true and there are new messages -->\n        </div>\n        <div class=\"app-icon\" data-passage=\"Settings\">\n            <img src=\"assets/icons/settings_icon.png\" alt=\"Settings\">\n            <span>Settings</span>\n        </div>\n    </div>\n</div>"
+    },
+    {
+      "name": "Messenger",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<div class=\"chat-container\">\n    <div class=\"chat-header\"></div>\n    <div class=\"message-list\"></div>\n    <div class=\"choices-container\" style=\"display: none;\"></div>\n</div>"
+    },
+    {
+      "name": "Makelove",
+      "tags": [
+        "makelove-screen"
+      ],
+      "content": "/* Container for the secret chat app. */"
+    },
+    {
+      "name": "Profile",
+      "tags": [
+        "profile-screen"
+      ],
+      "content": "/* Container for character profiles. */"
+    },
+    {
+      "name": "Settings",
+      "tags": [
+        "settings-screen"
+      ],
+      "content": "/* Container for game settings. */"
+    },
+    {
+      "name": "Endgame",
+      "tags": [
+        "endgame-screen"
+      ],
+      "content": "/* Container for the final outcome screens. */"
+    },
+    {
+      "name": "Ep1_Scene1_Start",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<<if ndef $ep1_scene1_started>>\n    <<set $ep1_scene1_started to true>>\n    /* This is the entry point for the first scene. */\n    <<script>>\n        Chat.setup({\n            character: {\n                name: 'Ethan Carter',\n                avatar: 'assets/avatars/ethan.png',\n                badge: 'assets/badges/badge_blue.png'\n            },\n            backPassage: 'Home'\n        });\n\n        Chat.addMessage('Ethan', 'Hey, just checking in. Long day.', 'incoming', 500);\n        Chat.showTyping(2000, 2000);\n        Chat.addMessage('Ethan', 'You still up?', 'incoming', 4000);\n\n        Chat.renderChoices([\n            { text: \"Yeah, just winding down.\", passage: \"Ep1_Scene1_Ethan_Reply\" },\n            { text: \"Couldn't sleep.\", passage: \"Ep1_Scene1_Ethan_Reply\" },\n            { text: \"(Say nothing and see what he says next)\", passage: \"Ep1_Scene1_Ethan_Ignore\" }\n        ], 4500);\n    <</script>>\n<<else>>\n    /* If player comes back here, show the last active chat. For now, home. */\n    <<goto \"Home\">>\n<</if>>"
+    },
+    {
+      "name": "Ep1_Scene1_Ethan_Reply",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<<run Chat.addMessage('Nadia', previous(), 'outgoing')>>\n<<run Chat.showTyping(2500, 1000)>>\n<<run Chat.addMessage('Ethan', 'Good. Don\\\\'t stay up too late. I\\\\'ll be home in an hour or so. Love you.', 'incoming', 3500)>>\n\n/* After a delay, Claire messages, interrupting the flow. */\n<<timed 5s>>\n    <<goto \"Ep1_Scene1_Claire_Interrupt\">>\n<</timed>>"
+    },
+    {
+      "name": "Ep1_Scene1_Ethan_Ignore",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<<run Chat.showTyping(3000, 1000)>>\n<<run Chat.addMessage('Ethan', 'Nadia?', 'incoming', 4000)>>\n<<run Chat.addMessage('Ethan', 'Everything okay?', 'incoming', 5500)>>\n<<run Chat.renderChoices([\n    { text: \"Sorry, phone was in the other room.\", passage: \"Ep1_Scene1_Ethan_Reply\" },\n    { text: \"Yeah, everything's fine.\", passage: \"Ep1_Scene1_Ethan_Reply\" }\n], 6000)>>"
+    },
+    {
+      "name": "Ep1_Scene1_Claire_Interrupt",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<<script>>\n    /* Play a notification sound */\n    Macro.get('audio').run('assets/fx/msg_ping.mp3', 'play');\n\n    Chat.setup({\n        character: {\n            name: 'Claire Mitchell',\n            avatar: 'assets/avatars/claire.png',\n            badge: 'assets/badges/badge_blue.png'\n        },\n        backPassage: 'Home'\n    });\n\n    Chat.addMessage('Claire', 'Hey girl! You alive? Haven\\\\'t heard from you all day.', 'incoming', 500);\n    Chat.showTyping(1500, 1500);\n    Chat.addMessage('Claire', 'Everything okay with you and Ethan? He seemed stressed this morning.', 'incoming', 3000);\n\n    Chat.renderChoices([\n        { text: \"Everything's fine, just busy.\", passage: \"Ep1_Scene1_Claire_Reply\" },\n        { text: \"Things are a little tense, yeah.\", passage: \"Ep1_Scene1_Claire_Reply\" }\n    ], 3500);\n<</script>>"
+    },
+    {
+      "name": "Ep1_Scene1_Claire_Reply",
+      "tags": [
+        "messenger-screen"
+      ],
+      "content": "<<run Chat.addMessage('Nadia', previous(), 'outgoing')>>\n<<if previous().includes(\"tense\")>>\n    <<set $trust.claire += 5>>\n    <<run Chat.showTyping(3000, 1000)>>\n    <<run Chat.addMessage('Claire', 'I knew it. Want to talk about it?', 'incoming', 4000)>>\n<<else>>\n    <<set $trust.claire -= 5>>\n    <<run Chat.showTyping(3000, 1000)>>\n    <<run Chat.addMessage('Claire', 'You sure? You know you can tell me anything.', 'incoming', 4000)>>\n<</if>>\n\n/* This is where the scene could continue or branch to another character (e.g., Olivia) */\n<<timed 6s>>\n    <div class=\"system-notification\">This concludes the demo of Episode 1, Scene 1.</div>\n    <<link \"Return Home\" \"Home\">><</link>>\n<</timed>>"
+    }
+  ]
+}

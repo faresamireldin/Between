@@ -1,0 +1,91 @@
+:: Ep1_Scene1_Start [messenger-screen]
+<<if ndef $ep1_scene1_started>>
+    <<set $ep1_scene1_started to true>>
+    /* This is the entry point for the first scene. */
+    <<script>>
+        Chat.setup({
+            character: {
+                name: 'Ethan Carter',
+                avatar: 'assets/avatars/ethan.png',
+                badge: 'assets/badges/badge_blue.png'
+            },
+            backPassage: 'Home'
+        });
+
+        Chat.addMessage('Ethan', 'Hey, just checking in. Long day.', 'incoming', 500);
+        Chat.showTyping(2000, 2000);
+        Chat.addMessage('Ethan', 'You still up?', 'incoming', 4000);
+
+        Chat.renderChoices([
+            { text: "Yeah, just winding down.", passage: "Ep1_Scene1_Ethan_Reply" },
+            { text: "Couldn't sleep.", passage: "Ep1_Scene1_Ethan_Reply" },
+            { text: "(Say nothing and see what he says next)", passage: "Ep1_Scene1_Ethan_Ignore" }
+        ], 4500);
+    <</script>>
+<<else>>
+    /* If player comes back here, show the last active chat. For now, home. */
+    <<goto "Home">>
+<</if>>
+
+:: Ep1_Scene1_Ethan_Reply [messenger-screen]
+<<run Chat.addMessage('Nadia', previous(), 'outgoing')>>
+<<run Chat.showTyping(2500, 1000)>>
+<<run Chat.addMessage('Ethan', 'Good. Don\\'t stay up too late. I\\'ll be home in an hour or so. Love you.', 'incoming', 3500)>>
+
+/* After a delay, Claire messages, interrupting the flow. */
+<<timed 5s>>
+    <<goto "Ep1_Scene1_Claire_Interrupt">>
+<</timed>>
+
+:: Ep1_Scene1_Ethan_Ignore [messenger-screen]
+<<run Chat.showTyping(3000, 1000)>>
+<<run Chat.addMessage('Ethan', 'Nadia?', 'incoming', 4000)>>
+<<run Chat.addMessage('Ethan', 'Everything okay?', 'incoming', 5500)>>
+<<run Chat.renderChoices([
+    { text: "Sorry, phone was in the other room.", passage: "Ep1_Scene1_Ethan_Reply" },
+    { text: "Yeah, everything's fine.", passage: "Ep1_Scene1_Ethan_Reply" }
+], 6000)>>
+
+
+:: Ep1_Scene1_Claire_Interrupt [messenger-screen]
+<<script>>
+    /* Play a notification sound */
+    Macro.get('audio').run('assets/fx/msg_ping.mp3', 'play');
+
+    Chat.setup({
+        character: {
+            name: 'Claire Mitchell',
+            avatar: 'assets/avatars/claire.png',
+            badge: 'assets/badges/badge_blue.png'
+        },
+        backPassage: 'Home'
+    });
+
+    Chat.addMessage('Claire', 'Hey girl! You alive? Haven\\'t heard from you all day.', 'incoming', 500);
+    Chat.showTyping(1500, 1500);
+    Chat.addMessage('Claire', 'Everything okay with you and Ethan? He seemed stressed this morning.', 'incoming', 3000);
+
+    Chat.renderChoices([
+        { text: "Everything's fine, just busy.", passage: "Ep1_Scene1_Claire_Reply" },
+        { text: "Things are a little tense, yeah.", passage: "Ep1_Scene1_Claire_Reply" }
+    ], 3500);
+<</script>>
+
+
+:: Ep1_Scene1_Claire_Reply [messenger-screen]
+<<run Chat.addMessage('Nadia', previous(), 'outgoing')>>
+<<if previous().includes("tense")>>
+    <<set $trust.claire += 5>>
+    <<run Chat.showTyping(3000, 1000)>>
+    <<run Chat.addMessage('Claire', 'I knew it. Want to talk about it?', 'incoming', 4000)>>
+<<else>>
+    <<set $trust.claire -= 5>>
+    <<run Chat.showTyping(3000, 1000)>>
+    <<run Chat.addMessage('Claire', 'You sure? You know you can tell me anything.', 'incoming', 4000)>>
+<</if>>
+
+/* This is where the scene could continue or branch to another character (e.g., Olivia) */
+<<timed 6s>>
+    <div class="system-notification">This concludes the demo of Episode 1, Scene 1.</div>
+    <<link "Return Home" "Home">><</link>>
+<</timed>>

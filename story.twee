@@ -1,0 +1,132 @@
+:: StoryTitle
+Between: Fractured Promises
+
+:: StoryAuthor
+Jules
+
+:: StoryInit
+/* --- Variable Setup --- */
+/* These objects will hold the scores for each character. */
+<<set $trust to {}>>
+<<set $romance to {}>>
+<<set $suspicion to {}>>
+
+/* These flags track major plot points and player actions. */
+<<set $flags to {}>>
+
+/* --- Initial Character Stats --- */
+/* Ethan (Husband) starts with moderate trust and romance, low suspicion. */
+<<set $trust.ethan to 50>>
+<<set $romance.ethan to 40>>
+<<set $suspicion.ethan to 10>>
+
+/* Claire (Best Friend) starts with high trust. */
+<<set $trust.claire to 60>>
+
+/* Daniel (Affair) starts at zero. */
+<<set $romance.daniel to 0>>
+
+/* Olivia (Sister-in-law) starts with high suspicion. */
+<<set $suspicion.olivia to 30>>
+
+/* --- Initial Game Flags --- */
+<<set $flags.installedMakelove to false>>
+<<set $flags.metDaniel to false>>
+<<set $flags.toldClaire to "nothing">> /* Tracks what Nadia has told Claire */
+
+
+:: StoryInterface
+/* This passage is used to customize the game's UI. */
+/* We hide the default SugarCube UI elements to make room for our custom interface. */
+<<script>>
+  /* Using jQuery, which is loaded by index.html */
+  $('#ui-bar').hide();
+  $('#story-caption').hide();
+<</script>>
+
+
+:: Splash [splash-screen]
+<div id="splash-container">
+  <img src="assets/logo/logo.png" id="splash-logo">
+  <div id="splash-title">Between: Fractured Promises</div>
+  <img src="assets/logo/heart_icon.png" id="splash-heart">
+</div>
+/* Automatically transition to the Welcome screen after 3 seconds */
+<<timed 3s>>
+  <<goto "Welcome">>
+<</timed>>
+
+
+/* --- Main Screen Placeholders --- */
+/* These passages will be filled with content in later steps. */
+/* They are defined here to establish the core structure. */
+
+:: Welcome [welcome-screen]
+<<audio "theme_intro.mp3" loop play>>
+<div class="welcome-container">
+    <div class="welcome-card">
+        <h1 class="welcome-title">Between: Fractured Promises</h1>
+        <p class="welcome-tagline">Love is fragile. Promises are broken. Choices leave scars.</p>
+        <div class="welcome-buttons">
+            <span class="btn-primary"><<link "Start Game" "Home">><</link>></span>
+            <span class="btn-secondary"><<link "Load Game" "Load">><</link>></span>
+            <span class="btn-link"><<link "Settings" "Settings">><</link>></span>
+        </div>
+    </div>
+</div>
+
+:: Load [system-screen]
+<div class="system-container">
+    <h2>Load Game</h2>
+    <p>This feature is not yet implemented.</p>
+    <div class="system-buttons">
+        <span class="btn-secondary"><<link "Back" "Welcome">><</link>></span>
+    </div>
+</div>
+
+:: Home [home-screen]
+<div class="phone-screen">
+    <div class="status-bar">
+        <span class="time">9:41 AM</span>
+        <div class="status-icons">
+            <!-- These are styled via CSS to look like phone icons -->
+            <div class="wifi-icon-container" style="transform: rotate(45deg);"><span class="wifi-icon"></span></div>
+            <span class="battery-icon"></span>
+        </div>
+    </div>
+    <div class="app-grid">
+        <div class="app-icon" data-passage="Ep1_Scene1_Start">
+            <img src="assets/icons/app_messenger.png" alt="Messenger">
+            <span>Messenger</span>
+            <span class="notification-dot blue">3</span>
+        </div>
+        <div class="app-icon" data-passage="Makelove">
+            <img src="assets/icons/app_makelove.png" alt="Makelove">
+            <span>Makelove</span>
+            <!-- A notification dot could be added here if $flags.installedMakelove is true and there are new messages -->
+        </div>
+        <div class="app-icon" data-passage="Settings">
+            <img src="assets/icons/settings_icon.png" alt="Settings">
+            <span>Settings</span>
+        </div>
+    </div>
+</div>
+
+:: Messenger [messenger-screen]
+<div class="chat-container">
+    <div class="chat-header"></div>
+    <div class="message-list"></div>
+    <div class="choices-container" style="display: none;"></div>
+</div>
+
+:: Makelove [makelove-screen]
+/* Container for the secret chat app. */
+
+:: Profile [profile-screen]
+/* Container for character profiles. */
+
+:: Settings [settings-screen]
+/* Container for game settings. */
+
+:: Endgame [endgame-screen]
+/* Container for the final outcome screens. */
